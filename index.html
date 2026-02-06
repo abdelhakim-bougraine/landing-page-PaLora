@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaLora | نظام السيادة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;500;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background-color: #000000; 
+            color: #ffffff; 
+            height: 100vh; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* الفضة الثقيلة المتوهجة */
+        .heavy-silver {
+            background: linear-gradient(180deg, #ffffff 0%, #475569 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.1));
+        }
+
+        /* الزر المتوهج التفاعلي بـ JS */
+        .action-btn {
+            position: relative;
+            background: #ffffff;
+            color: #000;
+            padding: 16px 40px;
+            font-weight: 900;
+            font-size: 11px;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            overflow: hidden;
+        }
+
+        .btn-glow-effect {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #22d3ee;
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* النسبة المئوية اللي كتعمر */
+        .progress-track { width: 100%; height: 1px; background: rgba(255,255,255,0.05); }
+        .progress-bar {
+            width: 0%; height: 100%; background: #22d3ee;
+            box-shadow: 0 0 20px #22d3ee;
+            animation: load 5s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+        }
+        @keyframes load { to { width: 5%; } }
+
+        .logo-aura {
+            position: relative;
+            filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.2));
+        }
+
+        .content-shadow {
+            text-shadow: 0 0 50px rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body class="p-8 md:p-12">
+
+    <nav class="w-full flex justify-between items-center z-50">
+        <div class="logo-aura">
+            <img src="1000664889.webp" alt="PaLora" class="h-16 w-auto rounded-full">
+            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-10 h-1 bg-cyan-500 blur-md"></div>
+        </div>
+        
+        <div class="flex items-center gap-12">
+            <div class="hidden md:flex gap-10">
+                <a href="index.html" class="text-[10px] font-black tracking-[0.4em] text-cyan-500 uppercase">Home</a>
+                <a href="contact.html" class="text-[10px] font-black tracking-[0.4em] text-white/30 hover:text-white transition uppercase">Contact</a>
+            </div>
+            <button id="glowBtn" class="action-btn">
+                <span class="relative z-10">احجز مقعدك | 6 أشهر مجاناً</span>
+                <div class="btn-glow-effect"></div>
+            </button>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col justify-center items-center">
+        <div class="max-w-5xl space-y-12">
+            <h2 class="text-4xl md:text-8xl font-black heavy-silver text-center leading-[1.1] content-shadow">
+                الواقع يتشكل <br> خلف الستار.
+            </h2>
+
+            <div class="space-y-10 text-right md:text-center">
+                <p class="text-2xl md:text-4xl font-light text-white leading-snug">
+                    <span class="text-cyan-500 font-black">PaLora</span> ليست مجرد منصة، بل هي الكيان الرقمي الذي سيعيد تعريف <span class="italic font-bold">القوة</span>. 
+                    منحنا <span class="border-b border-cyan-500">التاجر</span> التحكم المطلق، وأهدينا <span class="border-b border-cyan-500">الزبون</span> تجربة تفوق التوقعات.
+                </p>
+
+                <p class="text-lg md:text-2xl text-slate-500 font-light max-w-4xl mx-auto leading-relaxed">
+                    بفضل <span class="text-white">هندسة سرية</span> وأطراف استراتيجية تعمل في صمت بعيداً عن الأعين، نُجهز لثورة ستجعل من يتواجد داخلها يملك مفاتيح السوق. أسرارنا هي ضمان تفوقنا، والواقع سيتحدث حين تكتمل الشفرة.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full pb-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-between items-end mb-6">
+                <div>
+                    <h4 class="text-3xl font-black italic text-white leading-none">05%</h4>
+                    <p class="text-[9px] font-black tracking-[0.5em] text-cyan-500/50 uppercase mt-2">نحو أرض الواقع</p>
+                </div>
+                <p class="text-[9px] font-black tracking-[0.8em] text-white/10 uppercase mb-2 italic">Discrete Project 2026</p>
+            </div>
+            <div class="progress-track">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('glowBtn');
+        const glow = btn.querySelector('.btn-glow-effect');
+
+        btn.addEventListener('mouseenter', () => {
+            glow.style.opacity = '1';
+            btn.style.transform = 'scale(1.05)';
+        });
+
+        btn.addEventListener('mouseleave', () => {
+            glow.style.opacity = '0';
+            btn.style.transform = 'scale(1)';
+        });
+
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            glow.style.left = `${x - rect.width / 2}px`;
+            glow.style.top = `${y - rect.height / 2}px`;
+        });
+    </script>
+</body>
+</html>
